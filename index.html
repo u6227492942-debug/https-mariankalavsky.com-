@@ -278,6 +278,30 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
 @media (prefers-reduced-motion: reduce){ .stagger-item{opacity:1!important;transform:none!important;} }
 
 @media(max-width:640px){ .site-head{padding:0 18px;} }
+
+/* Content panels only: the homepage and its animation are unchanged. */
+.content-deck,.content-index,.content-profile,.content-intro,.content-external{max-width:var(--maxw);margin-inline:auto}
+.content-intro,.content-profile,.content-external,.work-copy{font-family:system-ui,sans-serif}
+.content-intro{font-size:clamp(16px,2vw,22px);max-width:var(--maxw);line-height:1.55;margin-bottom:clamp(22px,4vw,48px)}
+.content-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px);list-style:none}
+.content-deck a{display:block;color:inherit;text-decoration:none}
+.work-img{aspect-ratio:3/2;overflow:hidden;background:var(--paper-2)}
+.work-img img{display:block;width:100%;height:100%;object-fit:cover}
+.work-img.type{display:grid;align-content:center;justify-items:center;background:#171312;color:#fff;font-size:clamp(25px,4vw,56px)}
+.work-copy{padding:14px 0 18px}
+.work-copy h3{font-family:var(--font);font-size:clamp(21px,2.1vw,30px);line-height:1.15;margin:7px 0 9px}
+.work-copy small{color:var(--grey);font-size:.77rem;letter-spacing:.08em;text-transform:uppercase}
+.work-copy p{color:var(--grey);font-size:.95rem;line-height:1.5}
+.content-deck a:hover h3{text-decoration:underline;text-underline-offset:.2em}
+.content-deck a:focus-visible,.content-index a:focus-visible,.content-external a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.content-index{list-style:none}
+.content-index a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;color:inherit;border-top:1px solid var(--hair);font-size:clamp(19px,3vw,34px);line-height:1.25}
+.content-index a:hover{color:var(--accent)}
+.content-profile p{max-width:55ch;margin-bottom:1em;font-size:clamp(17px,2vw,23px);line-height:1.6}
+.content-external{margin-top:clamp(26px,4vw,50px)}
+.content-external a{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:720px){.content-deck{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -299,7 +323,7 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
 <div class="nav-scrim" id="nav-scrim"></div>
 <nav class="nav-drawer" id="nav" aria-label="Navigácia">
   <div>
-    <div class="nav-eyebrow"><span class="sk">Kategórie</span><span class="en">Categories</span></div>
+    <div class="nav-eyebrow"><span class="sk">Portfólio</span><span class="en" lang="en">Portfolio</span></div>
     <ul class="nav-list" id="nav-list"></ul>
     <div class="nav-foot">
       <a href="mailto:mariankalavsky18@gmail.com">mariankalavsky18@gmail.com</a>
@@ -327,6 +351,25 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
   <h2 id="stage-title"></h2>
 
   <div id="stage-nav"><ul class="cat-list" id="cat-list"></ul></div>
+
+  <section class="leaf" id="vybrane-diela">
+    <p class="content-intro"><span class="sk">Tri diela z oblasti objektu, performancie a videa.</span><span class="en" lang="en">Three works across objects, performance and video.</span></p>
+    <ul class="content-deck"><li><a href="#vybrane-diela/tah"><div class="work-img"><img src="assets/images/tah na svoju stranu 1.jpg" alt="" loading="lazy"></div><div class="work-copy"><small><span class="sk">Interaktívny objekt</span><span class="en" lang="en">Interactive object</span></small><h3>Ťah na svoju stranu</h3><p><span class="sk">Objekt, ktorý návštevníci menia ťahaním za jeho cípy.</span><span class="en" lang="en">An object visitors reshape by pulling on its points.</span></p></div></a></li><li><a href="#vybrane-diela/zaplata"><div class="work-img type"><span aria-hidden="true">ZÁPLATA</span></div><div class="work-copy"><small><span class="sk">Videoperformance · 10:03</span><span class="en" lang="en">Video performance · 10:03</span></small><h3>Záplata</h3><p><span class="sk">Na rúchu pribúdajú záplaty, kým už nedokáže plniť svoju funkciu.</span><span class="en" lang="en">Patches accumulate on a garment until it no longer serves its purpose.</span></p></div></a></li><li><a href="#vybrane-diela/mrvenie"><div class="work-img"><img src="data:image/webp;base64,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" alt="" loading="lazy"></div><div class="work-copy"><small><span class="sk">Videoart · 2025 · 2:53</span><span class="en" lang="en">Video art · 2025 · 2:53</span></small><h3>MRVENIE</h3><p><span class="sk">Video o mikroplastoch v tele a predstave, že ich pohyb môžeme cítiť.</span><span class="en" lang="en">A video about microplastics in the body and the idea of feeling them move.</span></p></div></a></li></ul>
+    <p class="content-external"><a href="#archiv-diel"><span class="sk">Prejsť do archívu diel</span><span class="en" lang="en">Browse the work archive</span></a> ↗</p>
+  </section>
+  <section class="leaf" id="archiv-diel">
+    <p class="content-intro"><span class="sk">Ďalšia tvorba podľa média.</span><span class="en" lang="en">More work, grouped by medium.</span></p>
+    <ul class="content-index"><li><a href="#fotky"><span><span class="sk">Fotografia</span><span class="en" lang="en">Photography</span></span><span aria-hidden="true">→</span></a></li><li><a href="#video"><span><span class="sk">Video</span><span class="en" lang="en">Video</span></span><span aria-hidden="true">→</span></a></li><li><a href="#socha"><span><span class="sk">Socha a objekt</span><span class="en" lang="en">Sculpture and objects</span></span><span aria-hidden="true">→</span></a></li><li><a href="#grafika"><span><span class="sk">Grafika</span><span class="en" lang="en">Graphic work</span></span><span aria-hidden="true">→</span></a></li><li><a href="#obrazy"><span><span class="sk">Obrazy</span><span class="en" lang="en">Paintings</span></span><span aria-hidden="true">→</span></a></li><li><a href="#odev"><span><span class="sk">Odev</span><span class="en" lang="en">Apparel</span></span><span aria-hidden="true">→</span></a></li></ul>
+    <p class="content-external"><a href="https://archive.mariankalavsky.com" target="_blank" rel="noopener"><span class="sk">Externý archív</span><span class="en" lang="en">External archive</span></a> ↗</p>
+  </section>
+  <section class="leaf" id="o-mne">
+    <article class="content-profile">
+      <p><span class="sk">Som vizuálny umelec zo Slovenska. Študujem intermédiá na Vysokej škole výtvarných umení v Bratislave. Pracujem s videom, performanciou, objektom a fotografiou.</span><span class="en" lang="en">I am a visual artist from Slovakia. I study intermedia at the Academy of Fine Arts and Design in Bratislava. I work with video, performance, objects and photography.</span></p>
+      <p><span class="sk">V tvorbe sa vraciam k tomu, ako prežívame vlastné telo, ako sa menia vzťahy a čo po nich zostáva.</span><span class="en" lang="en">My work returns to how we experience our bodies, how relationships change, and what they leave behind.</span></p>
+      <p><a href="#kontakt"><span class="sk">Kontakt</span><span class="en" lang="en">Contact</span></a> ↗</p>
+    </article>
+  </section>
+
 
   <!-- Fotky / Ľudia -->
   <section class="leaf" id="fotky-ludia"><div class="series"><div class="series-label">digital</div>
@@ -719,6 +762,7 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
 
   <!-- Weby -->
   <section class="leaf" id="weby">
+    <p class="content-intro"><span class="sk">Samostatné digitálne projekty mimo umeleckého portfólia.</span><span class="en" lang="en">Independent digital projects outside the art portfolio.</span></p>
     <div class="sites">
       <a class="site-card" href="https://proroctva.sk/" target="_blank" rel="noopener">
         <div class="shot"><img src="assets/images/proroctva.png" alt="proroctva.sk" loading="lazy"></div>
@@ -736,11 +780,11 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
         </div>
       </a>
     </div>
-    <p class="sites-note"><span class="sk">Ďalšie stránky budú pridané</span><span class="en">More sites added later</span></p>
+
   </section>
 
   <!-- Kontakt -->
-  <section class="leaf" id="kontakt"><div class="kontakt">
+  <section class="leaf" id="kontakt"><p class="content-intro"><span class="sk">Výstavy, projekcie a spolupráce.</span><span class="en" lang="en">Exhibitions, screenings and collaborations.</span></p><div class="kontakt">
     <div class="row">
       <div class="k"><span class="sk">E-mail</span><span class="en">Email</span></div>
       <a class="val" href="mailto:mariankalavsky18@gmail.com">mariankalavsky18@gmail.com</a>
@@ -783,6 +827,13 @@ body.classList.remove('no-js');
 
 /* ---------- CONTENT TREE ---------- */
 const ROOT = [
+  {slug:'vybrane-diela', label:{sk:'Vybrané diela',en:'Selected works'}, leaf:'vybrane-diela', children:[
+    {slug:'tah', label:{sk:'Ťah na svoju stranu',en:'Ťah na svoju stranu'}, leaf:'socha-tah'},
+    {slug:'zaplata', label:{sk:'Záplata',en:'Záplata'}, leaf:'video-performance'},
+    {slug:'mrvenie', label:{sk:'MRVENIE',en:'MRVENIE'}, leaf:'video-art-mrvenie'},
+  ]},
+  {slug:'archiv-diel', label:{sk:'Archív diel',en:'Work archive'}, leaf:'archiv-diel'},
+  {slug:'o-mne', label:{sk:'O mne',en:'About'}, leaf:'o-mne'},
   {slug:'fotky', label:{sk:'Fotky',en:'Photography'}, children:[
     {slug:'ludia', label:{sk:'Ľudia',en:'People'}, leaf:'fotky-ludia'},
     {slug:'reportaz', label:{sk:'Reportáž',en:'Reportage'}, children:[
@@ -813,7 +864,7 @@ const ROOT = [
   {slug:'grafika', label:{sk:'Grafika',en:'Graphics'}, leaf:'graficky'},
   {slug:'obrazy', label:{sk:'Obrazy',en:'Paintings'}, leaf:'obrazy'},
   {slug:'odev', label:{sk:'Odev',en:'Apparel'}, leaf:'odev'},
-  {slug:'weby', label:{sk:'Weby',en:'Websites'}, leaf:'weby'},
+  {slug:'weby', label:{sk:'Webové projekty',en:'Web projects'}, leaf:'weby'},
   {slug:'kontakt', label:{sk:'Kontakt',en:'Contact'}, leaf:'kontakt'},
 ];
 
@@ -936,16 +987,15 @@ function animateLeaf(el){}
 const navList = document.getElementById('nav-list');
 function buildNavOverlay(){
   navList.innerHTML = '';
-  ROOT.forEach((n, i) => {
+  const mainMenu = ['vybrane-diela','archiv-diel','o-mne','weby','kontakt'];
+  mainMenu.map(slug => ROOT.find(n => n.slug === slug)).forEach(n => {
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.innerHTML = '<span>'+L(n)+'</span>';
     btn.addEventListener('click', () => { closeNav(); setTimeout(()=>open(n, []), 120); });
     li.appendChild(btn); navList.appendChild(li);
   });
-  const li = document.createElement('li');
-  li.innerHTML = '<a href="https://archive.mariankalavsky.com" target="_blank" rel="noopener"><span>Archive</span><span class="ext sk">externý archív</span><span class="ext en">external archive</span></a>';
-  navList.appendChild(li);
+
 }
 buildNavOverlay();
 layoutAllWalls();
