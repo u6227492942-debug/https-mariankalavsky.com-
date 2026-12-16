@@ -302,6 +302,35 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
 .content-external a{text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:720px){.content-deck{grid-template-columns:1fr}}
 
+
+/* Photography index and viewer only. */
+.photo-index{max-width:var(--maxw);margin:auto}
+.photo-group + .photo-group{margin-top:clamp(35px,6vw,82px)}
+.photo-group h3{font-size:clamp(24px,4vw,47px);line-height:1.12;margin:0 0 20px}
+.photo-index .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2.4vw,32px);list-style:none}
+.photo-index a{color:inherit;text-decoration:none;display:block}
+.photo-index a:focus-visible,.photo-wall figure img:focus-visible{outline:2px solid #26436e;outline-offset:5px}
+.photo-index figure{overflow:hidden;aspect-ratio:3/2;background:var(--paper-2)}
+.photo-index img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s ease}
+.photo-index a:hover img{opacity:.82}
+.photo-index h4{font-family:system-ui,sans-serif;font-size:clamp(15px,1.8vw,22px);font-weight:550;line-height:1.3;margin:10px 0 3px}
+.photo-index a:hover h4{text-decoration:underline;text-underline-offset:.2em}
+.photo-index small{font-family:system-ui,sans-serif;color:var(--grey);font-size:.77rem}
+.wall.photo-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);align-items:center}
+.photo-wall figure{margin:0;min-width:0;background:#f7f6f3;display:grid;place-items:center;aspect-ratio:4/3}
+.photo-wall figure img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+#lightbox{touch-action:pan-y}
+.content-external a{font-family:system-ui,sans-serif}
+.work-copy h3{margin-bottom:0}
+.work-img.film-still{background:#161616}
+.work-img.film-still img{object-fit:contain;image-rendering:auto}
+.site-card .shot.shop-preview{display:grid;grid-template-columns:.9fr 1.1fr;background:#f6f5f1;color:#171614;min-height:0;align-items:stretch;aspect-ratio:16/10;border-color:var(--hair)}
+.shop-preview .shop-copy{display:grid;align-content:center;gap:7px;min-width:0;padding:clamp(11px,3vw,34px);font-family:system-ui,sans-serif}
+.shop-preview .shop-copy strong{font-family:var(--font);font-size:clamp(15px,3vw,42px);line-height:1.04}
+.shop-preview .shop-copy small{font-size:clamp(8px,1vw,12px);letter-spacing:.08em;text-transform:uppercase}
+.site-card .shop-preview img{width:100%;height:100%;object-fit:contain;background:#fff}
+@media(max-width:850px){.wall.photo-wall,.photo-index .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.photo-index .photo-grid{gap:16px 10px}.photo-index h4{font-size:14px}.wall.photo-wall{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -352,17 +381,17 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
 
   <div id="stage-nav"><ul class="cat-list" id="cat-list"></ul></div>
 
-  <section class="leaf" id="vybrane-diela">
-    <p class="content-intro"><span class="sk">Tri diela z oblasti objektu, performancie a videa.</span><span class="en" lang="en">Three works across objects, performance and video.</span></p>
-    <ul class="content-deck"><li><a href="#vybrane-diela/tah"><div class="work-img"><img src="assets/images/tah na svoju stranu 1.jpg" alt="" loading="lazy"></div><div class="work-copy"><small><span class="sk">Interaktívny objekt</span><span class="en" lang="en">Interactive object</span></small><h3>Ťah na svoju stranu</h3><p><span class="sk">Objekt, ktorý návštevníci menia ťahaním za jeho cípy.</span><span class="en" lang="en">An object visitors reshape by pulling on its points.</span></p></div></a></li><li><a href="#vybrane-diela/zaplata"><div class="work-img type"><span aria-hidden="true">ZÁPLATA</span></div><div class="work-copy"><small><span class="sk">Videoperformance · 10:03</span><span class="en" lang="en">Video performance · 10:03</span></small><h3>Záplata</h3><p><span class="sk">Na rúchu pribúdajú záplaty, kým už nedokáže plniť svoju funkciu.</span><span class="en" lang="en">Patches accumulate on a garment until it no longer serves its purpose.</span></p></div></a></li><li><a href="#vybrane-diela/mrvenie"><div class="work-img"><img src="data:image/webp;base64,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" alt="" loading="lazy"></div><div class="work-copy"><small><span class="sk">Videoart · 2025 · 2:53</span><span class="en" lang="en">Video art · 2025 · 2:53</span></small><h3>MRVENIE</h3><p><span class="sk">Video o mikroplastoch v tele a predstave, že ich pohyb môžeme cítiť.</span><span class="en" lang="en">A video about microplastics in the body and the idea of feeling them move.</span></p></div></a></li></ul>
+  <section class="leaf" id="panel-vybrane-diela">
+    
+    <ul class="content-deck"><li><a href="#vybrane-diela/tah"><div class="work-img"><img src="assets/images/tah na svoju stranu 1.jpg" alt="" loading="lazy"></div><div class="work-copy"><small><span class="sk">Interaktívny objekt</span><span class="en" lang="en">Interactive object</span></small><h3>Ťah na svoju stranu</h3></div></a></li><li><a href="#vybrane-diela/zaplata"><div class="work-img film-still"><img src="mk-zaplata-frame.webp" alt="" loading="lazy"></div><div class="work-copy"><small><span class="sk">Videoperformance · 10:03</span><span class="en" lang="en">Video performance · 10:03</span></small><h3>Záplata</h3></div></a></li><li><a href="#vybrane-diela/mrvenie"><div class="work-img"><img src="data:image/webp;base64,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" alt="" loading="lazy"></div><div class="work-copy"><small><span class="sk">Videoart · 2025 · 2:53</span><span class="en" lang="en">Video art · 2025 · 2:53</span></small><h3>MRVENIE</h3></div></a></li></ul>
     <p class="content-external"><a href="#archiv-diel"><span class="sk">Prejsť do archívu diel</span><span class="en" lang="en">Browse the work archive</span></a> ↗</p>
   </section>
-  <section class="leaf" id="archiv-diel">
+  <section class="leaf" id="panel-archiv-diel">
     <p class="content-intro"><span class="sk">Ďalšia tvorba podľa média.</span><span class="en" lang="en">More work, grouped by medium.</span></p>
     <ul class="content-index"><li><a href="#fotky"><span><span class="sk">Fotografia</span><span class="en" lang="en">Photography</span></span><span aria-hidden="true">→</span></a></li><li><a href="#video"><span><span class="sk">Video</span><span class="en" lang="en">Video</span></span><span aria-hidden="true">→</span></a></li><li><a href="#socha"><span><span class="sk">Socha a objekt</span><span class="en" lang="en">Sculpture and objects</span></span><span aria-hidden="true">→</span></a></li><li><a href="#grafika"><span><span class="sk">Grafika</span><span class="en" lang="en">Graphic work</span></span><span aria-hidden="true">→</span></a></li><li><a href="#obrazy"><span><span class="sk">Obrazy</span><span class="en" lang="en">Paintings</span></span><span aria-hidden="true">→</span></a></li><li><a href="#odev"><span><span class="sk">Odev</span><span class="en" lang="en">Apparel</span></span><span aria-hidden="true">→</span></a></li></ul>
     <p class="content-external"><a href="https://archive.mariankalavsky.com" target="_blank" rel="noopener"><span class="sk">Externý archív</span><span class="en" lang="en">External archive</span></a> ↗</p>
   </section>
-  <section class="leaf" id="o-mne">
+  <section class="leaf" id="panel-o-mne">
     <article class="content-profile">
       <p><span class="sk">Som vizuálny umelec zo Slovenska. Študujem intermédiá na Vysokej škole výtvarných umení v Bratislave. Pracujem s videom, performanciou, objektom a fotografiou.</span><span class="en" lang="en">I am a visual artist from Slovakia. I study intermedia at the Academy of Fine Arts and Design in Bratislava. I work with video, performance, objects and photography.</span></p>
       <p><span class="sk">V tvorbe sa vraciam k tomu, ako prežívame vlastné telo, ako sa menia vzťahy a čo po nich zostáva.</span><span class="en" lang="en">My work returns to how we experience our bodies, how relationships change, and what they leave behind.</span></p>
@@ -372,260 +401,260 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
 
 
   <!-- Fotky / Ľudia -->
-  <section class="leaf" id="fotky-ludia"><div class="series"><div class="series-label">digital</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0086.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0097.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0121.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0297.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0319.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+<section class="leaf" id="panel-fotografia"><div class="photo-index"><section class="photo-group"><h3><span class="sk">Série a reportáže</span><span class="en" lang="en">Series and documentary work</span></h3><ul class="photo-grid"><li><a href="#fotky/reportaz/house-of-kondor"><figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1219.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">House of Kondor</span><span class="en" lang="en">House of Kondor</span></h4><small><span class="sk">33 fotografií</span><span class="en" lang="en">33 photographs</span></small></a></li><li><a href="#fotky/reportaz/like-a-white-bird-in-the-mind"><figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0708.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">Like a white bird in the mind</span><span class="en" lang="en">Like a white bird in the mind</span></h4><small><span class="sk">19 fotografií</span><span class="en" lang="en">19 photographs</span></small></a></li><li><a href="#fotky/reportaz/midheaven"><figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0276.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">Midheaven</span><span class="en" lang="en">Midheaven</span></h4><small><span class="sk">12 fotografií</span><span class="en" lang="en">12 photographs</span></small></a></li></ul></section><section class="photo-group"><h3><span class="sk">Archív podľa tém</span><span class="en" lang="en">Archive by subject</span></h3><ul class="photo-grid"><li><a href="#fotky/ludia"><figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (11).jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">Ľudia</span><span class="en" lang="en">People</span></h4><small><span class="sk">89 fotografií</span><span class="en" lang="en">89 photographs</span></small></a></li><li><a href="#fotky/experimenty"><figure><img src="assets/images/fotky/experimenty/3-digital/foto-syntéza.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">Experimenty</span><span class="en" lang="en">Experiments</span></h4><small><span class="sk">5 fotografií</span><span class="en" lang="en">5 photographs</span></small></a></li><li><a href="#fotky/nocna-obloha"><figure><img src="assets/images/fotky/nocna-obloha/3-digital/DSC_0541.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">Nočná obloha</span><span class="en" lang="en">Night sky</span></h4><small><span class="sk">4 fotografie</span><span class="en" lang="en">4 photographs</span></small></a></li><li><a href="#fotky/krajiny"><figure><img src="assets/images/fotky/krajiny/1-film-bw/jazero.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">Krajiny</span><span class="en" lang="en">Landscapes</span></h4><small><span class="sk">14 fotografií</span><span class="en" lang="en">14 photographs</span></small></a></li><li><a href="#fotky/zvierata"><figure><img src="assets/images/fotky/zvierata/3-digital/DSC_0359.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">Zvieratá</span><span class="en" lang="en">Animals</span></h4><small><span class="sk">9 fotografií</span><span class="en" lang="en">9 photographs</span></small></a></li><li><a href="#fotky/ostatne"><figure><img src="assets/images/fotky/ostatne/3-digital/mlaka.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></figure><h4><span class="sk">Ostatné</span><span class="en" lang="en">Other</span></h4><small><span class="sk">4 fotografie</span><span class="en" lang="en">4 photographs</span></small></a></li></ul></section></div></section>
+  <section class="leaf" id="fotky-ludia"><div class="series"><div class="series-label"><span class="sk">Digitál</span><span class="en" lang="en">Digital</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0086.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0097.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0121.jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0297.jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/ludia/3-digital/DSC_0319.jpg" alt="" tabindex="0" role="button" data-photo-index="5" aria-label="Fotografia 5" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></div>
-    <div class="series"><div class="series-label">analog color</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000013.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000014.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000015.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000016.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000018.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000019.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000021.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000023.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000024.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000034.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000035.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000036.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000037.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000038.JPG" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2023-11-10 16.44.57.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2024-02-21 19.47.55.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2024-02-21 19.48.09_1.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2024-03-12 15.46.53.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2024-03-12 15.46.58.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/Andrej.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/adam.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/adam2.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/budka.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/hora.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/jakub a jeho nekonečné vedomie.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/kvlt.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/linda.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/luca.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/melinda a ziska.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/melinda.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/miso.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/plaza.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/red.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/shimmi.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/vercetti.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/vrillton.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/zayo.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/ziska.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/2-film-farebny/zuzka.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
+    <div class="series"><div class="series-label"><span class="sk">Farebný analóg</span><span class="en" lang="en">Colour film</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000013.JPG" alt="" tabindex="0" role="button" data-photo-index="6" aria-label="Fotografia 6" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000014.JPG" alt="" tabindex="0" role="button" data-photo-index="7" aria-label="Fotografia 7" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000015.JPG" alt="" tabindex="0" role="button" data-photo-index="8" aria-label="Fotografia 8" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000016.JPG" alt="" tabindex="0" role="button" data-photo-index="9" aria-label="Fotografia 9" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000018.JPG" alt="" tabindex="0" role="button" data-photo-index="10" aria-label="Fotografia 10" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000019.JPG" alt="" tabindex="0" role="button" data-photo-index="11" aria-label="Fotografia 11" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000021.JPG" alt="" tabindex="0" role="button" data-photo-index="12" aria-label="Fotografia 12" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000023.JPG" alt="" tabindex="0" role="button" data-photo-index="13" aria-label="Fotografia 13" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000024.JPG" alt="" tabindex="0" role="button" data-photo-index="14" aria-label="Fotografia 14" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000034.JPG" alt="" tabindex="0" role="button" data-photo-index="15" aria-label="Fotografia 15" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000035.JPG" alt="" tabindex="0" role="button" data-photo-index="16" aria-label="Fotografia 16" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000036.JPG" alt="" tabindex="0" role="button" data-photo-index="17" aria-label="Fotografia 17" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000037.JPG" alt="" tabindex="0" role="button" data-photo-index="18" aria-label="Fotografia 18" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/000038.JPG" alt="" tabindex="0" role="button" data-photo-index="19" aria-label="Fotografia 19" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2023-11-10 16.44.57.jpg" alt="" tabindex="0" role="button" data-photo-index="20" aria-label="Fotografia 20" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2024-02-21 19.47.55.jpg" alt="" tabindex="0" role="button" data-photo-index="21" aria-label="Fotografia 21" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2024-02-21 19.48.09_1.jpg" alt="" tabindex="0" role="button" data-photo-index="22" aria-label="Fotografia 22" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2024-03-12 15.46.53.jpg" alt="" tabindex="0" role="button" data-photo-index="23" aria-label="Fotografia 23" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/2024-03-12 15.46.58.jpg" alt="" tabindex="0" role="button" data-photo-index="24" aria-label="Fotografia 24" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/Andrej.jpg" alt="" tabindex="0" role="button" data-photo-index="25" aria-label="Fotografia 25" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/adam.jpg" alt="" tabindex="0" role="button" data-photo-index="26" aria-label="Fotografia 26" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/adam2.jpg" alt="" tabindex="0" role="button" data-photo-index="27" aria-label="Fotografia 27" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/budka.jpg" alt="" tabindex="0" role="button" data-photo-index="28" aria-label="Fotografia 28" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/hora.jpg" alt="" tabindex="0" role="button" data-photo-index="29" aria-label="Fotografia 29" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/jakub a jeho nekonečné vedomie.jpg" alt="" tabindex="0" role="button" data-photo-index="30" aria-label="Fotografia 30" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/kvlt.jpg" alt="" tabindex="0" role="button" data-photo-index="31" aria-label="Fotografia 31" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/linda.jpg" alt="" tabindex="0" role="button" data-photo-index="32" aria-label="Fotografia 32" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/luca.jpg" alt="" tabindex="0" role="button" data-photo-index="33" aria-label="Fotografia 33" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/melinda a ziska.jpg" alt="" tabindex="0" role="button" data-photo-index="34" aria-label="Fotografia 34" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/melinda.jpg" alt="" tabindex="0" role="button" data-photo-index="35" aria-label="Fotografia 35" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/miso.jpg" alt="" tabindex="0" role="button" data-photo-index="36" aria-label="Fotografia 36" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/plaza.jpg" alt="" tabindex="0" role="button" data-photo-index="37" aria-label="Fotografia 37" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/red.jpg" alt="" tabindex="0" role="button" data-photo-index="38" aria-label="Fotografia 38" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/shimmi.jpg" alt="" tabindex="0" role="button" data-photo-index="39" aria-label="Fotografia 39" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/vercetti.jpg" alt="" tabindex="0" role="button" data-photo-index="40" aria-label="Fotografia 40" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/vrillton.jpg" alt="" tabindex="0" role="button" data-photo-index="41" aria-label="Fotografia 41" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/zayo.jpg" alt="" tabindex="0" role="button" data-photo-index="42" aria-label="Fotografia 42" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/ziska.jpg" alt="" tabindex="0" role="button" data-photo-index="43" aria-label="Fotografia 43" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/2-film-farebny/zuzka.jpg" alt="" tabindex="0" role="button" data-photo-index="44" aria-label="Fotografia 44" loading="lazy" decoding="async" data-tech="analog"></figure>
   </div></div>
-    <div class="series"><div class="series-label">analog BW</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (11).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (12).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (15).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (18).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (2).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (24).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (26).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (27).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (30).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (35).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (4).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (5).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (6).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (9).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/GIRL.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/Karla.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/T a G.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/Téčko.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/aktivistka.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/almasy.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/baba v rauši.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/baba.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/baren.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/barenP.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/bighorse.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/goth.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/grydo.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/hanka.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/joy.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/kodiki.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/kvltFM.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/lauripin.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/miery.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/neznámy maliar.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/oberač.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/pani.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/pierce.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/police.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/pusa.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/rollin.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/standa.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/veroveru.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/vm.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/ludia/1-film-bw/šajmo.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
+    <div class="series"><div class="series-label"><span class="sk">Čiernobiely analóg</span><span class="en" lang="en">Black-and-white film</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (11).jpg" alt="" tabindex="0" role="button" data-photo-index="45" aria-label="Fotografia 45" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (12).jpg" alt="" tabindex="0" role="button" data-photo-index="46" aria-label="Fotografia 46" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (15).jpg" alt="" tabindex="0" role="button" data-photo-index="47" aria-label="Fotografia 47" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (18).jpg" alt="" tabindex="0" role="button" data-photo-index="48" aria-label="Fotografia 48" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (2).jpg" alt="" tabindex="0" role="button" data-photo-index="49" aria-label="Fotografia 49" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (24).jpg" alt="" tabindex="0" role="button" data-photo-index="50" aria-label="Fotografia 50" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (26).jpg" alt="" tabindex="0" role="button" data-photo-index="51" aria-label="Fotografia 51" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (27).jpg" alt="" tabindex="0" role="button" data-photo-index="52" aria-label="Fotografia 52" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (30).jpg" alt="" tabindex="0" role="button" data-photo-index="53" aria-label="Fotografia 53" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (35).jpg" alt="" tabindex="0" role="button" data-photo-index="54" aria-label="Fotografia 54" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (4).jpg" alt="" tabindex="0" role="button" data-photo-index="55" aria-label="Fotografia 55" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (5).jpg" alt="" tabindex="0" role="button" data-photo-index="56" aria-label="Fotografia 56" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (6).jpg" alt="" tabindex="0" role="button" data-photo-index="57" aria-label="Fotografia 57" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw (9).jpg" alt="" tabindex="0" role="button" data-photo-index="58" aria-label="Fotografia 58" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/30.11. bw.jpg" alt="" tabindex="0" role="button" data-photo-index="59" aria-label="Fotografia 59" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/GIRL.jpg" alt="" tabindex="0" role="button" data-photo-index="60" aria-label="Fotografia 60" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/Karla.jpg" alt="" tabindex="0" role="button" data-photo-index="61" aria-label="Fotografia 61" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/T a G.jpg" alt="" tabindex="0" role="button" data-photo-index="62" aria-label="Fotografia 62" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/Téčko.jpg" alt="" tabindex="0" role="button" data-photo-index="63" aria-label="Fotografia 63" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/aktivistka.jpg" alt="" tabindex="0" role="button" data-photo-index="64" aria-label="Fotografia 64" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/almasy.jpg" alt="" tabindex="0" role="button" data-photo-index="65" aria-label="Fotografia 65" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/baba v rauši.jpg" alt="" tabindex="0" role="button" data-photo-index="66" aria-label="Fotografia 66" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/baba.jpg" alt="" tabindex="0" role="button" data-photo-index="67" aria-label="Fotografia 67" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/baren.jpg" alt="" tabindex="0" role="button" data-photo-index="68" aria-label="Fotografia 68" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/barenP.jpg" alt="" tabindex="0" role="button" data-photo-index="69" aria-label="Fotografia 69" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/bighorse.jpg" alt="" tabindex="0" role="button" data-photo-index="70" aria-label="Fotografia 70" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/goth.jpg" alt="" tabindex="0" role="button" data-photo-index="71" aria-label="Fotografia 71" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/grydo.jpg" alt="" tabindex="0" role="button" data-photo-index="72" aria-label="Fotografia 72" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/hanka.jpg" alt="" tabindex="0" role="button" data-photo-index="73" aria-label="Fotografia 73" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/joy.jpg" alt="" tabindex="0" role="button" data-photo-index="74" aria-label="Fotografia 74" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/kodiki.jpg" alt="" tabindex="0" role="button" data-photo-index="75" aria-label="Fotografia 75" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/kvltFM.jpg" alt="" tabindex="0" role="button" data-photo-index="76" aria-label="Fotografia 76" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/lauripin.jpg" alt="" tabindex="0" role="button" data-photo-index="77" aria-label="Fotografia 77" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/miery.jpg" alt="" tabindex="0" role="button" data-photo-index="78" aria-label="Fotografia 78" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/neznámy maliar.jpg" alt="" tabindex="0" role="button" data-photo-index="79" aria-label="Fotografia 79" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/oberač.jpg" alt="" tabindex="0" role="button" data-photo-index="80" aria-label="Fotografia 80" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/pani.jpg" alt="" tabindex="0" role="button" data-photo-index="81" aria-label="Fotografia 81" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/pierce.jpg" alt="" tabindex="0" role="button" data-photo-index="82" aria-label="Fotografia 82" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/police.jpg" alt="" tabindex="0" role="button" data-photo-index="83" aria-label="Fotografia 83" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/pusa.jpg" alt="" tabindex="0" role="button" data-photo-index="84" aria-label="Fotografia 84" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/rollin.jpg" alt="" tabindex="0" role="button" data-photo-index="85" aria-label="Fotografia 85" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/standa.jpg" alt="" tabindex="0" role="button" data-photo-index="86" aria-label="Fotografia 86" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/veroveru.jpg" alt="" tabindex="0" role="button" data-photo-index="87" aria-label="Fotografia 87" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/vm.jpg" alt="" tabindex="0" role="button" data-photo-index="88" aria-label="Fotografia 88" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/ludia/1-film-bw/šajmo.jpg" alt="" tabindex="0" role="button" data-photo-index="89" aria-label="Fotografia 89" loading="lazy" decoding="async" data-tech="analog"></figure>
   </div></div></section>
 
   <!-- Fotky / Reportáž / House of Kondor -->
-  <section class="leaf" id="fotky-house-of-kondor"><div class="wall">
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_0920.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_0954.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_0957.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1089.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1093.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1097.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1099.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1123.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1144.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1152.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1159.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1179.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1181.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1182.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1183.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1207.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1219.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1234.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1256.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1294.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1297.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1307.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1327.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1330.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1339.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1358.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1372.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1417.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1422.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1424.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1429.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1433.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1498.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+  <section class="leaf" id="fotky-house-of-kondor"><div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_0920.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_0954.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_0957.jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1089.jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1093.jpg" alt="" tabindex="0" role="button" data-photo-index="5" aria-label="Fotografia 5" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1097.jpg" alt="" tabindex="0" role="button" data-photo-index="6" aria-label="Fotografia 6" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1099.jpg" alt="" tabindex="0" role="button" data-photo-index="7" aria-label="Fotografia 7" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1123.jpg" alt="" tabindex="0" role="button" data-photo-index="8" aria-label="Fotografia 8" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1144.jpg" alt="" tabindex="0" role="button" data-photo-index="9" aria-label="Fotografia 9" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1152.jpg" alt="" tabindex="0" role="button" data-photo-index="10" aria-label="Fotografia 10" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1159.jpg" alt="" tabindex="0" role="button" data-photo-index="11" aria-label="Fotografia 11" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1179.jpg" alt="" tabindex="0" role="button" data-photo-index="12" aria-label="Fotografia 12" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1181.jpg" alt="" tabindex="0" role="button" data-photo-index="13" aria-label="Fotografia 13" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1182.jpg" alt="" tabindex="0" role="button" data-photo-index="14" aria-label="Fotografia 14" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1183.jpg" alt="" tabindex="0" role="button" data-photo-index="15" aria-label="Fotografia 15" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1207.jpg" alt="" tabindex="0" role="button" data-photo-index="16" aria-label="Fotografia 16" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1219.jpg" alt="" tabindex="0" role="button" data-photo-index="17" aria-label="Fotografia 17" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1234.jpg" alt="" tabindex="0" role="button" data-photo-index="18" aria-label="Fotografia 18" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1256.jpg" alt="" tabindex="0" role="button" data-photo-index="19" aria-label="Fotografia 19" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1294.jpg" alt="" tabindex="0" role="button" data-photo-index="20" aria-label="Fotografia 20" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1297.jpg" alt="" tabindex="0" role="button" data-photo-index="21" aria-label="Fotografia 21" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1307.jpg" alt="" tabindex="0" role="button" data-photo-index="22" aria-label="Fotografia 22" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1327.jpg" alt="" tabindex="0" role="button" data-photo-index="23" aria-label="Fotografia 23" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1330.jpg" alt="" tabindex="0" role="button" data-photo-index="24" aria-label="Fotografia 24" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1339.jpg" alt="" tabindex="0" role="button" data-photo-index="25" aria-label="Fotografia 25" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1358.jpg" alt="" tabindex="0" role="button" data-photo-index="26" aria-label="Fotografia 26" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1372.jpg" alt="" tabindex="0" role="button" data-photo-index="27" aria-label="Fotografia 27" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1417.jpg" alt="" tabindex="0" role="button" data-photo-index="28" aria-label="Fotografia 28" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1422.jpg" alt="" tabindex="0" role="button" data-photo-index="29" aria-label="Fotografia 29" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1424.jpg" alt="" tabindex="0" role="button" data-photo-index="30" aria-label="Fotografia 30" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1429.jpg" alt="" tabindex="0" role="button" data-photo-index="31" aria-label="Fotografia 31" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1433.jpg" alt="" tabindex="0" role="button" data-photo-index="32" aria-label="Fotografia 32" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/house-of-kondor/DSC_1498.jpg" alt="" tabindex="0" role="button" data-photo-index="33" aria-label="Fotografia 33" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></section>
 
   <!-- Fotky / Reportáž / Like a white bird in the mind -->
-  <section class="leaf" id="fotky-like-a-white-bird-in-the-mind"><div class="wall">
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0691.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0692.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0695.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0698.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0700.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0703.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0708.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0709.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0711.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0715.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0716.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0719.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0720.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0722.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0724.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0728.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0734.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0735.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0737.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+  <section class="leaf" id="fotky-like-a-white-bird-in-the-mind"><div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0691.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0692.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0695.jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0698.jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0700.jpg" alt="" tabindex="0" role="button" data-photo-index="5" aria-label="Fotografia 5" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0703.jpg" alt="" tabindex="0" role="button" data-photo-index="6" aria-label="Fotografia 6" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0708.jpg" alt="" tabindex="0" role="button" data-photo-index="7" aria-label="Fotografia 7" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0709.jpg" alt="" tabindex="0" role="button" data-photo-index="8" aria-label="Fotografia 8" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0711.jpg" alt="" tabindex="0" role="button" data-photo-index="9" aria-label="Fotografia 9" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0715.jpg" alt="" tabindex="0" role="button" data-photo-index="10" aria-label="Fotografia 10" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0716.jpg" alt="" tabindex="0" role="button" data-photo-index="11" aria-label="Fotografia 11" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0719.jpg" alt="" tabindex="0" role="button" data-photo-index="12" aria-label="Fotografia 12" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0720.jpg" alt="" tabindex="0" role="button" data-photo-index="13" aria-label="Fotografia 13" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0722.jpg" alt="" tabindex="0" role="button" data-photo-index="14" aria-label="Fotografia 14" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0724.jpg" alt="" tabindex="0" role="button" data-photo-index="15" aria-label="Fotografia 15" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0728.jpg" alt="" tabindex="0" role="button" data-photo-index="16" aria-label="Fotografia 16" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0734.jpg" alt="" tabindex="0" role="button" data-photo-index="17" aria-label="Fotografia 17" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0735.jpg" alt="" tabindex="0" role="button" data-photo-index="18" aria-label="Fotografia 18" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/like-a-white-bird-in-the-mind/DSC_0737.jpg" alt="" tabindex="0" role="button" data-photo-index="19" aria-label="Fotografia 19" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></section>
 
   <!-- Fotky / Reportáž / Midheaven -->
-  <section class="leaf" id="fotky-midheaven"><div class="wall">
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0251.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0256.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0258.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0268.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0276.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0279.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0282.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0311.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0312.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0329.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0330.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0331.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+  <section class="leaf" id="fotky-midheaven"><div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0251.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0256.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0258.jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0268.jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0276.jpg" alt="" tabindex="0" role="button" data-photo-index="5" aria-label="Fotografia 5" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0279.jpg" alt="" tabindex="0" role="button" data-photo-index="6" aria-label="Fotografia 6" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0282.jpg" alt="" tabindex="0" role="button" data-photo-index="7" aria-label="Fotografia 7" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0311.jpg" alt="" tabindex="0" role="button" data-photo-index="8" aria-label="Fotografia 8" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0312.jpg" alt="" tabindex="0" role="button" data-photo-index="9" aria-label="Fotografia 9" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0329.jpg" alt="" tabindex="0" role="button" data-photo-index="10" aria-label="Fotografia 10" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0330.jpg" alt="" tabindex="0" role="button" data-photo-index="11" aria-label="Fotografia 11" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/reportaz/midheaven/DSC_0331.jpg" alt="" tabindex="0" role="button" data-photo-index="12" aria-label="Fotografia 12" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></section>
 
   <!-- Fotky / Nočná obloha -->
-  <section class="leaf" id="fotky-nocna-obloha"><div class="series"><div class="series-label">digital</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/nocna-obloha/3-digital/DSC_0535.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/nocna-obloha/3-digital/DSC_0541.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/nocna-obloha/3-digital/huliedit.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/nocna-obloha/3-digital/hviezdy.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+  <section class="leaf" id="fotky-nocna-obloha"><div class="series"><div class="series-label"><span class="sk">Digitál</span><span class="en" lang="en">Digital</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/nocna-obloha/3-digital/DSC_0535.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/nocna-obloha/3-digital/DSC_0541.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/nocna-obloha/3-digital/huliedit.jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/nocna-obloha/3-digital/hviezdy.jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></div></section>
 
   <!-- Fotky / Experimenty -->
-  <section class="leaf" id="fotky-experimenty"><div class="series"><div class="series-label">digital</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/experimenty/3-digital/DSC_0097.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/experimenty/3-digital/derealizácia.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/experimenty/3-digital/foto-syntéza.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/experimenty/3-digital/prilis vela ruk na objatie.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/experimenty/3-digital/relax.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+  <section class="leaf" id="fotky-experimenty"><div class="series"><div class="series-label"><span class="sk">Digitál</span><span class="en" lang="en">Digital</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/experimenty/3-digital/DSC_0097.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/experimenty/3-digital/derealizácia.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/experimenty/3-digital/foto-syntéza.jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/experimenty/3-digital/prilis vela ruk na objatie.jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/experimenty/3-digital/relax.jpg" alt="" tabindex="0" role="button" data-photo-index="5" aria-label="Fotografia 5" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></div></section>
 
   <!-- Fotky / Krajiny -->
-  <section class="leaf" id="fotky-krajiny"><div class="series"><div class="series-label">digital</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/krajiny/3-digital/huliwow.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+  <section class="leaf" id="fotky-krajiny"><div class="series"><div class="series-label"><span class="sk">Digitál</span><span class="en" lang="en">Digital</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/krajiny/3-digital/huliwow.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></div>
-    <div class="series"><div class="series-label">analog color</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/krajiny/2-film-farebny/Líščia Maringotka.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/2-film-farebny/cmiter.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/2-film-farebny/dvor.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/2-film-farebny/farma.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
+    <div class="series"><div class="series-label"><span class="sk">Farebný analóg</span><span class="en" lang="en">Colour film</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/krajiny/2-film-farebny/Líščia Maringotka.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/2-film-farebny/cmiter.jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/2-film-farebny/dvor.jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/2-film-farebny/farma.jpg" alt="" tabindex="0" role="button" data-photo-index="5" aria-label="Fotografia 5" loading="lazy" decoding="async" data-tech="analog"></figure>
   </div></div>
-    <div class="series"><div class="series-label">analog BW</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/30.11. bw (31).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (16).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (23).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (24).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (26).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (33).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (42).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/jazero.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/krajiny/1-film-bw/rybárka.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
+    <div class="series"><div class="series-label"><span class="sk">Čiernobiely analóg</span><span class="en" lang="en">Black-and-white film</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/30.11. bw (31).jpg" alt="" tabindex="0" role="button" data-photo-index="6" aria-label="Fotografia 6" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (16).jpg" alt="" tabindex="0" role="button" data-photo-index="7" aria-label="Fotografia 7" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (23).jpg" alt="" tabindex="0" role="button" data-photo-index="8" aria-label="Fotografia 8" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (24).jpg" alt="" tabindex="0" role="button" data-photo-index="9" aria-label="Fotografia 9" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (26).jpg" alt="" tabindex="0" role="button" data-photo-index="10" aria-label="Fotografia 10" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (33).jpg" alt="" tabindex="0" role="button" data-photo-index="11" aria-label="Fotografia 11" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/bw oktober 01 (42).jpg" alt="" tabindex="0" role="button" data-photo-index="12" aria-label="Fotografia 12" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/jazero.jpg" alt="" tabindex="0" role="button" data-photo-index="13" aria-label="Fotografia 13" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/krajiny/1-film-bw/rybárka.jpg" alt="" tabindex="0" role="button" data-photo-index="14" aria-label="Fotografia 14" loading="lazy" decoding="async" data-tech="analog"></figure>
   </div></div></section>
 
   <!-- Fotky / Zvieratá -->
-  <section class="leaf" id="fotky-zvierata"><div class="series"><div class="series-label">digital</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/zvierata/3-digital/DSC_0359.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/zvierata/3-digital/DSC_0450.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+  <section class="leaf" id="fotky-zvierata"><div class="series"><div class="series-label"><span class="sk">Digitál</span><span class="en" lang="en">Digital</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/zvierata/3-digital/DSC_0359.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/zvierata/3-digital/DSC_0450.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></div>
-    <div class="series"><div class="series-label">analog BW</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (17).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (18).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (19).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (29).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (36).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (37).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
-    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (38).jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
+    <div class="series"><div class="series-label"><span class="sk">Čiernobiely analóg</span><span class="en" lang="en">Black-and-white film</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (17).jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (18).jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (19).jpg" alt="" tabindex="0" role="button" data-photo-index="5" aria-label="Fotografia 5" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (29).jpg" alt="" tabindex="0" role="button" data-photo-index="6" aria-label="Fotografia 6" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (36).jpg" alt="" tabindex="0" role="button" data-photo-index="7" aria-label="Fotografia 7" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (37).jpg" alt="" tabindex="0" role="button" data-photo-index="8" aria-label="Fotografia 8" loading="lazy" decoding="async" data-tech="analog"></figure>
+    <figure><img src="assets/images/fotky/zvierata/1-film-bw/bw oktober 01 (38).jpg" alt="" tabindex="0" role="button" data-photo-index="9" aria-label="Fotografia 9" loading="lazy" decoding="async" data-tech="analog"></figure>
   </div></div></section>
 
   <!-- Fotky / Ostatné -->
-  <section class="leaf" id="fotky-ostatne"><div class="series"><div class="series-label">digital</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/ostatne/3-digital/mlaka.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
-    <figure><img src="assets/images/fotky/ostatne/3-digital/vyklad.jpg" alt="foto" loading="lazy" data-tech="digital"></figure>
+  <section class="leaf" id="fotky-ostatne"><div class="series"><div class="series-label"><span class="sk">Digitál</span><span class="en" lang="en">Digital</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/ostatne/3-digital/mlaka.jpg" alt="" tabindex="0" role="button" data-photo-index="1" aria-label="Fotografia 1" loading="lazy" decoding="async" data-tech="digital"></figure>
+    <figure><img src="assets/images/fotky/ostatne/3-digital/vyklad.jpg" alt="" tabindex="0" role="button" data-photo-index="2" aria-label="Fotografia 2" loading="lazy" decoding="async" data-tech="digital"></figure>
   </div></div>
-    <div class="series"><div class="series-label">analog color</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/ostatne/2-film-farebny/kos.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
+    <div class="series"><div class="series-label"><span class="sk">Farebný analóg</span><span class="en" lang="en">Colour film</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/ostatne/2-film-farebny/kos.jpg" alt="" tabindex="0" role="button" data-photo-index="3" aria-label="Fotografia 3" loading="lazy" decoding="async" data-tech="analog"></figure>
   </div></div>
-    <div class="series"><div class="series-label">analog BW</div>
-    <div class="wall">
-    <figure><img src="assets/images/fotky/ostatne/1-film-bw/POLIZEI.jpg" alt="foto" loading="lazy" data-tech="analog"></figure>
+    <div class="series"><div class="series-label"><span class="sk">Čiernobiely analóg</span><span class="en" lang="en">Black-and-white film</span></div>
+    <div class="wall photo-wall">
+    <figure><img src="assets/images/fotky/ostatne/1-film-bw/POLIZEI.jpg" alt="" tabindex="0" role="button" data-photo-index="4" aria-label="Fotografia 4" loading="lazy" decoding="async" data-tech="analog"></figure>
   </div></div></section>
 
   <!-- Video / Klipy -->
   <section class="leaf" id="video-klip"><div class="stack">
-    <div class="vid"><iframe src="https://www.youtube.com/embed/YlSqdQ6fW7U" title="klip" loading="lazy" allowfullscreen></iframe></div>
     <div class="vid"><iframe src="https://www.youtube.com/embed/6epLcHWf5Ck" title="klip" loading="lazy" allowfullscreen></iframe></div>
     <div class="vid"><iframe src="https://www.youtube.com/embed/y2qxEuPJ83E" title="klip" loading="lazy" allowfullscreen></iframe></div>
     <div class="vid"><iframe src="https://www.youtube.com/embed/td2uT3OlLXc" title="klip" loading="lazy" allowfullscreen></iframe></div>
@@ -773,7 +802,7 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
         <p class="desc"><span class="sk">Biblické štúdium, proroctvá o Ježišovi, kalendár sviatkov a čítanie.</span><span class="en">Bible study: prophecies about Jesus, a calendar of feasts, and readings.</span></p>
       </a>
       <a class="site-card" href="https://www.ecstaticfriends.com/" target="_blank" rel="noopener">
-        <div class="shot"><img src="assets/images/ecstaticfriends.png?v=2" alt="ecstaticfriends.com" loading="lazy"></div>
+        <div class="shot shop-preview"><span class="shop-copy"><small><span class="sk">Aktuálny drop</span><span class="en" lang="en">Current drop</span></small><strong>ECSTATIC DANCE</strong></span><img src="mk-ecstaticfriends-drop.webp" alt="" width="600" height="600" loading="lazy"></div>
         <div class="meta">
           <span class="name">Ecstatic Friends</span>
           <span class="url">ecstaticfriends.com ↗</span>
@@ -800,7 +829,7 @@ body.stage-open #stage{opacity:1;visibility:visible;transform:none;}
 </main>
 
 <!-- LIGHTBOX -->
-<div id="lightbox" aria-hidden="true">
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia / Photograph" aria-hidden="true">
   <div class="lb-bar lb-top">
     <div class="lb-meta"><span class="lb-author">Marián Kaľavský</span><span class="lb-cat" id="lb-cat"></span><span class="lb-tech" id="lb-tech"></span></div>
     <button id="lb-close" class="lb-link"><span class="sk">Zavrieť</span><span class="en">Close</span></button>
@@ -827,14 +856,14 @@ body.classList.remove('no-js');
 
 /* ---------- CONTENT TREE ---------- */
 const ROOT = [
-  {slug:'vybrane-diela', label:{sk:'Vybrané diela',en:'Selected works'}, leaf:'vybrane-diela', children:[
+  {slug:'vybrane-diela', label:{sk:'Vybrané diela',en:'Selected works'}, leaf:'panel-vybrane-diela', children:[
     {slug:'tah', label:{sk:'Ťah na svoju stranu',en:'Ťah na svoju stranu'}, leaf:'socha-tah'},
     {slug:'zaplata', label:{sk:'Záplata',en:'Záplata'}, leaf:'video-performance'},
     {slug:'mrvenie', label:{sk:'MRVENIE',en:'MRVENIE'}, leaf:'video-art-mrvenie'},
   ]},
-  {slug:'archiv-diel', label:{sk:'Archív diel',en:'Work archive'}, leaf:'archiv-diel'},
-  {slug:'o-mne', label:{sk:'O mne',en:'About'}, leaf:'o-mne'},
-  {slug:'fotky', label:{sk:'Fotky',en:'Photography'}, children:[
+  {slug:'archiv-diel', label:{sk:'Archív diel',en:'Work archive'}, leaf:'panel-archiv-diel'},
+  {slug:'o-mne', label:{sk:'O mne',en:'About'}, leaf:'panel-o-mne'},
+  {slug:'fotky', label:{sk:'Fotografia',en:'Photography'}, leaf:'panel-fotografia', children:[
     {slug:'ludia', label:{sk:'Ľudia',en:'People'}, leaf:'fotky-ludia'},
     {slug:'reportaz', label:{sk:'Reportáž',en:'Reportage'}, children:[
       {slug:'house-of-kondor', label:{sk:'House of Kondor',en:'House of Kondor'}, leaf:'fotky-house-of-kondor'},
@@ -880,6 +909,7 @@ const leaves   = Array.from(document.querySelectorAll('.leaf'));
 /* ---------- MASONRY: distribute wall items into balanced flex columns ---------- */
 function colCountFor(){ const w = window.innerWidth; return w<=520 ? 1 : (w<=860 ? 2 : 3); }
 function layoutWall(wall){
+  if(wall.classList.contains('photo-wall')) return;
   if(!wall._items) wall._items = Array.from(wall.children).filter(c => !c.classList.contains('col'));
   const n = colCountFor();
   if(wall._cols === n) return;
@@ -987,7 +1017,7 @@ function animateLeaf(el){}
 const navList = document.getElementById('nav-list');
 function buildNavOverlay(){
   navList.innerHTML = '';
-  const mainMenu = ['vybrane-diela','archiv-diel','o-mne','weby','kontakt'];
+  const mainMenu = ['vybrane-diela','fotky','archiv-diel','o-mne','weby','kontakt'];
   mainMenu.map(slug => ROOT.find(n => n.slug === slug)).forEach(n => {
     const li = document.createElement('li');
     const btn = document.createElement('button');
@@ -1012,6 +1042,7 @@ applyRoute();   // open the view named in the URL on load (deep links)
     if(view.type === 'chooser') buildList(view.node.children, view.path);
     if(view.type !== 'home') setCrumb(view.path);
     if(view.type === 'leaf' && titleEl.classList.contains('show')) titleEl.textContent = view.path[view.path.length-1].label[l];
+    document.querySelectorAll('[data-photo-index]').forEach(img=>img.setAttribute('aria-label',(l==='en'?'Photograph ':'Fotografia ')+img.dataset.photoIndex));
     buildNavOverlay();
   };
   let saved = 'sk';
@@ -1036,7 +1067,7 @@ const lbCat = document.getElementById('lb-cat');
 const lbTech = document.getElementById('lb-tech');
 const lbCount = document.getElementById('lb-count');
 const ZOOMS = [1, 1.8, 2.8];               // click once = a bit, twice = more, thrice = reset
-let lbList = [], lbIdx = 0, lbZoom = 0;
+let lbList = [], lbIdx = 0, lbZoom = 0, lbTrigger = null, touchStart = null;
 
 function lbGalleryFor(img){
   const wall = img.closest('.wall');
@@ -1052,6 +1083,7 @@ function lbResetZoom(){ lbZoom = 0; lbImg.style.transformOrigin='center'; lbImg.
 function lbShow(){
   const img = lbList[lbIdx];
   lbImg.src = img.currentSrc || img.src;
+  lbImg.alt = img.alt || img.getAttribute('aria-label') || '';
   lbResetZoom();
   lbCount.textContent = (lbIdx+1) + ' / ' + lbList.length;
   lb.classList.toggle('has-nav', lbList.length > 1);
@@ -1059,13 +1091,15 @@ function lbShow(){
   lbTech.textContent = t ? (t === 'digital' ? 'digital' : (lang()==='sk' ? 'analóg' : 'analog')) : '';
 }
 function openLB(img){
+  lbTrigger = img;
   lbList = lbGalleryFor(img);
   lbIdx = Math.max(0, lbList.indexOf(img));
   lbCat.textContent = lbCatLabel();
   lbShow();
   lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+  document.getElementById('lb-close').focus({preventScroll:true});
 }
-function closeLB(){ lb.classList.remove('open','zoomed'); lbImg.style.transform='scale(1)'; lb.setAttribute('aria-hidden','true'); }
+function closeLB(){ lb.classList.remove('open','zoomed'); lbImg.style.transform='scale(1)'; if(lbTrigger?.tabIndex>=0) lbTrigger.focus({preventScroll:true}); else document.getElementById('back').focus({preventScroll:true}); lb.setAttribute('aria-hidden','true'); }
 function lbNav(d){ if(lbList.length<2) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbShow(); }
 function lbStepZoom(e){
   lbZoom = (lbZoom + 1) % ZOOMS.length;
@@ -1080,8 +1114,24 @@ document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropag
 document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); lbNav(1); });
 document.addEventListener('click', e => { const t = e.target.closest('.wall figure img, .feature-media img'); if(t) openLB(t); });
 
+lb.addEventListener('touchstart', e => { if(lbZoom===0&&e.touches.length===1) touchStart=[e.touches[0].clientX,e.touches[0].clientY]; }, {passive:true});
+lb.addEventListener('touchend', e => {
+  if(!touchStart||!e.changedTouches.length) return;
+  const dx=e.changedTouches[0].clientX-touchStart[0], dy=e.changedTouches[0].clientY-touchStart[1];
+  touchStart=null;
+  if(lbZoom===0&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5) lbNav(dx<0?1:-1);
+}, {passive:true});
+lb.addEventListener('touchcancel', () => { touchStart=null; });
 document.addEventListener('keydown', e => {
+  if(!lb.classList.contains('open')&&(e.key==='Enter'||e.key===' ')&&e.target.matches('img[data-photo-index]')){e.preventDefault();openLB(e.target);return;}
   if(lb.classList.contains('open')){
+    if(e.key==='Tab'){
+      const controls=[...lb.querySelectorAll('button')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden');
+      if(!controls.length) return;
+      const i=controls.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();controls.at(-1).focus();}
+      else if(!e.shiftKey&&(i===-1||i===controls.length-1)){e.preventDefault();controls[0].focus();}
+    }
     if(e.key === 'Escape') closeLB();
     else if(e.key === 'ArrowLeft') lbNav(-1);
     else if(e.key === 'ArrowRight') lbNav(1);
